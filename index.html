@@ -178,21 +178,10 @@
     .divider { border:none; border-top:1px solid var(--border); margin:18px 0; }
     .empty { text-align:center; padding:40px 20px; color:var(--text-muted); }
     .empty i { font-size:3rem; margin-bottom:12px; display:block; opacity:0.3; }
-
-    /* ═══ IMAGE PREVIEW ═══ */
-    .img-preview-box {
-      margin-top:10px; padding:16px; background:var(--bg-elevated);
-      border-radius:var(--radius); border:1px solid var(--border);
-      display:none; text-align:center;
-    }
+    .img-preview-box { margin-top:10px; padding:16px; background:var(--bg-elevated); border-radius:var(--radius); border:1px solid var(--border); display:none; text-align:center; }
     .img-preview-box.visible { display:block; animation:fadeUp 0.3s ease; }
-    .img-preview-box img {
-      width:120px; height:160px; object-fit:cover; border-radius:var(--radius-sm);
-      border:2px solid var(--border); box-shadow:var(--shadow);
-    }
+    .img-preview-box img { width:120px; height:160px; object-fit:cover; border-radius:var(--radius-sm); border:2px solid var(--border); box-shadow:var(--shadow); }
     .img-preview-box p { font-size:0.75rem; color:var(--text-muted); margin-top:8px; }
-    .img-preview-box .img-success { color:var(--vip-gold); font-weight:600; }
-
     .bottom-nav { position:fixed; bottom:0; width:100%; max-width:480px; left:50%; transform:translateX(-50%); background:var(--glass); backdrop-filter:blur(20px); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:8px 0 20px; z-index:900; }
     .nav-item { display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--text-muted); font-size:0.65rem; font-weight:600; cursor:pointer; padding:6px 14px; transition:all var(--transition); }
     .nav-item i { font-size:1.45rem; transition:transform 0.2s; }
@@ -310,9 +299,18 @@
         <h3 style="color:var(--primary-light);margin-bottom:14px;font-size:0.95rem;">🎨 Ajouter une histoire</h3>
         <div class="field"><label>Titre</label><input type="text" id="a-title" placeholder="Titre de l'histoire"></div>
         <div class="field"><label>Auteur</label><input type="text" id="a-author" placeholder="Nom de l'auteur"></div>
-        <div class="field"><label>Catégorie</label><select id="a-cat"><option value="Romance">💕 Romance</option><option value="Drame">💔 Drame</option><option value="Fantasy">🐉 Fantasy</option><option value="Thriller">🔪 Thriller</option><option value="Mystère">🔍 Mystère</option><option value="Horreur">👻 Horreur</option><option value="Sci-Fi">🚀 Sci-Fi</option><option value="Suspense">😱 Suspense</option></select></div>
+        <div class="field"><label>Catégorie</label><select id="a-cat">
+          <option value="Romance">💕 Romance</option>
+          <option value="Drame">💔 Drame</option>
+          <option value="Fantasy">🐉 Fantasy</option>
+          <option value="Thriller">🔪 Thriller</option>
+          <option value="Mystère">🔍 Mystère</option>
+          <option value="Horreur">👻 Horreur</option>
+          <option value="Sci-Fi">🚀 Sci-Fi</option>
+          <option value="Suspense">😱 Suspense</option>
+          <option value="Drôle">😂 Drôle / Comédie</option>
+        </select></div>
         
-        <!-- ═══ CHAMP URL IMAGE AVEC APERÇU ═══ -->
         <div class="field">
           <label>🖼️ URL de l'image de couverture</label>
           <input type="url" id="a-cover" placeholder="https://images.unsplash.com/..." oninput="previewImage()">
@@ -321,6 +319,11 @@
             <p class="img-success">✅ Image chargée avec succès</p>
           </div>
           <p style="font-size:0.72rem;color:var(--text-muted);margin-top:6px;">💡 Laissez vide pour générer une image automatique</p>
+        </div>
+
+        <div class="field" style="display:flex; align-items:center; gap:10px; margin:16px 0; padding:12px; background:var(--bg-elevated); border-radius:var(--radius-sm); border:1px solid var(--border);">
+          <input type="checkbox" id="a-full-vip" style="width:22px; height:22px; accent-color:var(--vip-gold);">
+          <label for="a-full-vip" style="margin:0; font-weight:600; color:var(--vip-gold); cursor:pointer; font-size:0.9rem;">🔒 Histoire 100% VIP (tout verrouillé d'office)</label>
         </div>
 
         <div id="chap-wrap">
@@ -375,7 +378,7 @@ let stories=[],curStory=null,curChap=0,chapN=0;
 const DEF=[{
   id:1,title:"Le secret dans mon téléphone",author:"Auteur Anonyme",
   cover:"https://images.unsplash.com/photo-1512418490979-92798cec1380?w=400&h=600&fit=crop",
-  cat:"Suspense",vip:true,
+  cat:"Suspense",vip:true,fullVip:true,
   desc:"Un message d'un numéro inconnu. Des photos que je n'ai pas prises. Une présence invisible.",
   chapters:[
     {t:"J'ai trouvé un message étrange…",c:"Tout avait commencé dans un calme presque inquiétant.\n\nCe genre de silence qui remplit une pièce sans qu'on s'en rende compte. J'étais allongée sur mon lit, les lumières éteintes, éclairée uniquement par la lueur froide de mon téléphone.\n\nPuis… une notification.\n\nUn message.\n\nUn numéro inconnu.\n\n\"Tu ne devrais pas fouiller dedans.\"\n\nMon cœur a raté un battement.\n\nJe suis restée figée, le regard bloqué sur l'écran.\nFouiller… dedans ?\n\nUn frisson a parcouru mon dos.\n\nMes doigts tremblaient légèrement quand j'ai répondu :\n\n\"Qui est-ce ?\"\n\nAucune réponse.\n\nMais une sensation persistante s'est installée en moi…\nComme si ce message n'était que le début.",l:true},
@@ -430,11 +433,8 @@ function previewImage(){
   const url=document.getElementById('a-cover').value.trim();
   const box=document.getElementById('img-preview');
   const img=document.getElementById('preview-img');
-  if(url){
-    img.src=url;
-    img.onload=()=>{box.classList.add('visible')};
-    img.onerror=()=>{box.classList.remove('visible')};
-  }else{box.classList.remove('visible')}
+  if(url){img.src=url;img.onload=()=>{box.classList.add('visible')};img.onerror=()=>{box.classList.remove('visible')}}
+  else{box.classList.remove('visible')}
 }
 
 /* ═══════ NAVIGATION ═══════ */
@@ -445,16 +445,16 @@ function doRegister(e){e.preventDefault();const r=register(document.getElementBy
 function doLogout(){if(confirm('Se déconnecter ?'))logout()}
 
 /* ═══════ MODAL & READER ═══════ */
-function openModal(id){curStory=stories.find(s=>s.id===id);if(!curStory)return;document.getElementById('m-img').src=curStory.cover;document.getElementById('m-title').textContent=curStory.title;document.getElementById('m-author').textContent=curStory.author;document.getElementById('m-chaps').textContent=curStory.chapters.length;document.getElementById('m-desc').textContent=curStory.desc||'';document.getElementById('m-vip-badge').style.display=curStory.vip?'inline-flex':'none';const vip=isVIP();document.getElementById('m-chaps-list').innerHTML=curStory.chapters.map((ch,i)=>{const locked=curStory.vip&&!vip;return`<div class="chap-item ${locked?'locked':''}" onclick="${locked?'alert(\"Contenu VIP – Abonnez-vous !\");go(\"vip\");closeModal();':`readChap(${i})`}"><div><h4>${ch.t}</h4><span>${locked?'🔒 VIP':'Lecture'}</span></div>${locked?'<i class="ph-fill ph-lock-key" style="color:var(--vip-gold)"></i>':'<i class="ph ph-play-circle"></i>'}</div>`}).join('');document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
+function openModal(id){curStory=stories.find(s=>s.id===id);if(!curStory)return;document.getElementById('m-img').src=curStory.cover;document.getElementById('m-title').textContent=curStory.title;document.getElementById('m-author').textContent=curStory.author;document.getElementById('m-chaps').textContent=curStory.chapters.length;document.getElementById('m-desc').textContent=curStory.desc||'';document.getElementById('m-vip-badge').style.display=curStory.vip?'inline-flex':'none';const isVipUser=isVIP();const isStoryFullVip=curStory.fullVip===true;document.getElementById('m-chaps-list').innerHTML=curStory.chapters.map((ch,i)=>{const locked=isStoryFullVip?(!isVipUser):(ch.l&&!isVipUser);return`<div class="chap-item ${locked?'locked':''}" onclick="${locked?'alert(\"Contenu VIP – Abonnez-vous !\");go(\"vip\");closeModal();':`readChap(${i})`}"><div><h4>${ch.t}</h4><span>${locked?'🔒 VIP':'Lecture'}</span></div>${locked?'<i class="ph-fill ph-lock-key" style="color:var(--vip-gold)"></i>':'<i class="ph ph-play-circle"></i>'}</div>`}).join('');document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
 function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
 function startReading(){readChap(0)}
 function readChap(i){curChap=i;closeModal();document.getElementById('reader').classList.add('open');document.getElementById('r-title').textContent=curStory.title;renderChap()}
 function closeReader(){document.getElementById('reader').classList.remove('open');saveProg(curStory.id,curChap);renderContinue()}
-function renderChap(){const ch=curStory.chapters[curChap];const vip=isVIP();const locked=curStory.vip&&!vip;let html=`<h2>${ch.t}</h2><p>${ch.c.replace(/\n/g,'</p><p>')}</p>`;if(locked){html+=`<div class="lock-box"><i class="ph-fill ph-lock-key"></i><h3>Histoire VIP</h3><p>Abonnez-vous pour lire la suite.</p><button class="unlock-btn" onclick="go('vip');closeReader()">Devenir VIP</button></div>`;document.getElementById('r-next').disabled=true}else{document.getElementById('r-next').disabled=false}document.getElementById('r-body').innerHTML=html;document.getElementById('r-prog').style.width=`${((curChap+1)/curStory.chapters.length)*100}%`;document.getElementById('r-prev').disabled=curChap===0}
+function renderChap(){const ch=curStory.chapters[curChap];const isVipUser=isVIP();const isStoryFullVip=curStory.fullVip===true;const locked=isStoryFullVip?(!isVipUser):(ch.l&&!isVipUser);let html=`<h2>${ch.t}</h2><p>${ch.c.replace(/\n/g,'</p><p>')}</p>`;if(locked){html+=`<div class="lock-box"><i class="ph-fill ph-lock-key"></i><h3>Histoire VIP</h3><p>Abonnez-vous pour lire la suite.</p><button class="unlock-btn" onclick="go('vip');closeReader()">Devenir VIP</button></div>`;document.getElementById('r-next').disabled=true}else{document.getElementById('r-next').disabled=false}document.getElementById('r-body').innerHTML=html;document.getElementById('r-prog').style.width=`${((curChap+1)/curStory.chapters.length)*100}%`;document.getElementById('r-prev').disabled=curChap===0}
 function goChap(d){const n=curChap+d;if(n>=0&&n<curStory.chapters.length){curChap=n;renderChap()}}
 
 /* ═══════ ADMIN ═══════ */
-function openAdmin(){const p=prompt('Mot de passe Admin :');if(p==='admin123'){go('admin');if(!document.getElementById('chap-fields').children.length)addChapField()}else alert('Incorrect !')}
+function openAdmin(){const p=prompt('Mot de passe Admin :');if(p==='Rami@15'){go('admin');if(!document.getElementById('chap-fields').children.length)addChapField()}else alert('Incorrect !')}
 function addChapField(){chapN++;const wrap=document.getElementById('chap-fields');const div=document.createElement('div');div.className='chap-field';div.innerHTML=`<div class="chap-field-head"><span>Chapitre ${chapN}</span><button onclick="this.parentElement.parentElement.remove()">✕</button></div><div class="field"><input type="text" class="c-title" placeholder="Titre du chapitre ${chapN}"></div><div class="field"><textarea class="c-content" placeholder="Contenu..." rows="4"></textarea></div>`;wrap.appendChild(div)}
 
 function publishStory(){
@@ -462,47 +462,26 @@ function publishStory(){
   const author=document.getElementById('a-author').value.trim();
   const cat=document.getElementById('a-cat').value;
   const customCover=document.getElementById('a-cover').value.trim();
+  const fullVip=document.getElementById('a-full-vip').checked;
   
   if(!title||!author)return alert('Remplissez titre et auteur.');
   const fields=document.querySelectorAll('.chap-field');
   if(!fields.length)return alert('Ajoutez au moins un chapitre.');
   
   const chapters=[];
-  fields.forEach(f=>{const t=f.querySelector('.c-title').value.trim();const c=f.querySelector('.c-content').value.trim();if(t&&c)chapters.push({t,c,l:true})});
+  fields.forEach(f=>{const t=f.querySelector('.c-title').value.trim();const c=f.querySelector('.c-content').value.trim();if(t&&c)chapters.push({t,c,l:fullVip?true:false})});
   if(!chapters.length)return alert('Ajoutez du contenu.');
   
   const btn=document.getElementById('pub-btn');const orig=btn.innerHTML;btn.innerHTML='⏳...';btn.disabled=true;
-  
   try{
-    // Utilise l'URL personnalisée ou génère automatiquement
-    const coverUrl = customCover || `https://source.unsplash.com/random/400x600/?book,${cat.toLowerCase()}`;
-    
-    stories.push({
-      id:Date.now(),
-      title:title,
-      author:author,
-      cover:coverUrl,
-      cat:cat,
-      vip:true,
-      desc:`"${title}" – ${cat}.`,
-      chapters:chapters,
-      createdAt:new Date().toISOString()
-    });
-    
+    const coverUrl=customCover||`https://source.unsplash.com/random/400x600/?book,${cat.toLowerCase()}`;
+    stories.push({id:Date.now(),title,author,cover:coverUrl,cat,vip:fullVip||chapters.some(ch=>ch.l),fullVip:fullVip,desc:`"${title}" – ${cat}.`,chapters,createdAt:new Date().toISOString()});
     localStorage.setItem(K.S,JSON.stringify(stories));
     alert('✅ Histoire publiée avec succès !');
-    
-    // Reset
-    document.getElementById('a-title').value='';
-    document.getElementById('a-author').value='';
-    document.getElementById('a-cover').value='';
-    document.getElementById('img-preview').classList.remove('visible');
-    document.getElementById('chap-fields').innerHTML='';
-    chapN=0;
-    
+    document.getElementById('a-title').value='';document.getElementById('a-author').value='';document.getElementById('a-cover').value='';document.getElementById('a-full-vip').checked=false;
+    document.getElementById('img-preview').classList.remove('visible');document.getElementById('chap-fields').innerHTML='';chapN=0;
     renderAll();go('home');
-  }catch(e){alert('Erreur: '+e.message)}
-  finally{btn.innerHTML=orig;btn.disabled=false}
+  }catch(e){alert('Erreur: '+e.message)}finally{btn.innerHTML=orig;btn.disabled=false}
 }
 
 /* ═══════ THEME ═══════ */
