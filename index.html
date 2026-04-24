@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>StoryCash — Lecture Premium</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800;900&family=Merriweather:wght@300;400;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <style>
+    :root {
+      --primary: #7C3AED; --primary-light: #A78BFA; --primary-dark: #5B21B6;
+      --vip-gold: #F59E0B; --vip-gold-light: #FCD34D; --whatsapp: #25D366;
+      --radius: 16px; --radius-sm: 10px; --radius-xl: 24px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --bg: #0A0A0F; --bg-card: #13131A; --bg-elevated: #1A1A24; --bg-input: #1E1E2A;
+      --text: #FFFFFF; --text-secondary: #8B8B9E; --text-muted: #55556A;
+      --border: rgba(255,255,255,0.06); --border-strong: rgba(255,255,255,0.12);
+      --shadow: 0 8px 32px rgba(0,0,0,0.4); --glass: rgba(19,19,26,0.85);
+    }
+    [data-theme="light"] {
+      --bg: #F4F4F8; --bg-card: #FFFFFF; --bg-elevated: #F0F0F5; --bg-input: #E8E8F0;
+      --text: #111118; --text-secondary: #6B6B80; --text-muted: #9999AD;
+      --border: rgba(0,0,0,0.08); --border-strong: rgba(0,0,0,0.15);
+      --shadow: 0 8px 32px rgba(0,0,0,0.08); --glass: rgba(255,255,255,0.85);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; padding-bottom:90px; overflow-x:hidden; transition:background var(--transition),color var(--transition); }
+    ::-webkit-scrollbar { width:4px; } ::-webkit-scrollbar-track { background:transparent; } ::-webkit-scrollbar-thumb { background:var(--primary); border-radius:4px; }
+    .app { max-width:480px; margin:0 auto; position:relative; min-height:100vh; }
+    header { position:sticky; top:0; z-index:100; padding:14px 20px 10px; background:linear-gradient(180deg,var(--bg) 60%,transparent); display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-family:'Montserrat',sans-serif; font-weight:800; font-size:1.35rem; display:flex; align-items:center; gap:6px; }
+    .logo i { color:var(--primary); font-size:1.5rem; }
+    .logo span { background:linear-gradient(135deg,var(--primary-light),var(--vip-gold)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .theme-btn { width:38px; height:38px; border-radius:50%; background:var(--bg-elevated); border:1px solid var(--border); display:flex; align-items:center; justify-content:center; cursor:pointer; color:var(--text); font-size:1.1rem; transition:all var(--transition); }
+    .theme-btn:hover { transform:rotate(20deg) scale(1.05); }
+    .view { display:none; padding:0 20px 20px; animation:fadeUp 0.4s ease; }
+    .view.active { display:block; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:translateY(0)} }
+    .section-head { display:flex; justify-content:space-between; align-items:center; margin:24px 0 14px; }
+    .section-head h2 { font-family:'Montserrat',sans-serif; font-size:1.15rem; font-weight:700; }
+    .chips { display:flex; gap:8px; overflow-x:auto; padding:4px 0 12px; scrollbar-width:none; }
+    .chips::-webkit-scrollbar { display:none; }
+    .chip { padding:7px 16px; border-radius:20px; font-size:0.82rem; font-weight:500; white-space:nowrap; cursor:pointer; transition:all var(--transition); background:var(--bg-elevated); border:1px solid var(--border); color:var(--text-secondary); }
+    .chip.active, .chip:hover { background:var(--primary); color:#fff; border-color:var(--primary); box-shadow:0 4px 15px rgba(124,58,237,0.3); }
+    .hscroll { display:flex; gap:14px; overflow-x:auto; padding:4px 0 16px; scrollbar-width:none; }
+    .hscroll::-webkit-scrollbar { display:none; }
+    .card { min-width:145px; width:145px; background:var(--bg-card); border-radius:var(--radius); overflow:hidden; cursor:pointer; transition:all var(--transition); border:1px solid var(--border); }
+    .card.vip { border-color:rgba(245,158,11,0.3); box-shadow:0 0 20px rgba(245,158,11,0.08); }
+    .card:active { transform:scale(0.96); }
+    .card-img { width:100%; aspect-ratio:2/3; position:relative; overflow:hidden; }
+    .card-img img { width:100%; height:100%; object-fit:cover; transition:transform 0.4s; }
+    .card:hover .card-img img { transform:scale(1.08); }
+    .badge { position:absolute; top:8px; right:8px; background:rgba(0,0,0,0.7); backdrop-filter:blur(8px); color:var(--vip-gold); padding:3px 7px; border-radius:8px; font-size:0.6rem; font-weight:700; display:flex; align-items:center; gap:3px; }
+    .card-body { padding:10px 10px 12px; }
+    .card-title { font-weight:600; font-size:0.85rem; margin-bottom:3px; line-height:1.3; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+    .card-sub { font-size:0.72rem; color:var(--text-muted); display:flex; justify-content:space-between; }
+    .wide-card { background:var(--bg-card); border-radius:var(--radius); padding:14px; display:flex; gap:14px; cursor:pointer; margin-bottom:10px; border:1px solid var(--border); transition:all var(--transition); }
+    .wide-card:hover { border-color:var(--primary); background:var(--bg-elevated); }
+    .wide-card img { width:65px; height:90px; border-radius:var(--radius-sm); object-fit:cover; flex-shrink:0; }
+    .wide-info { flex:1; display:flex; flex-direction:column; justify-content:center; }
+    .wide-info h3 { font-size:0.9rem; font-weight:600; margin-bottom:4px; }
+    .wide-info p { font-size:0.75rem; color:var(--text-muted); margin-bottom:8px; }
+    .bar { width:100%; height:4px; background:var(--bg-input); border-radius:4px; overflow:hidden; }
+    .bar-fill { height:100%; background:linear-gradient(90deg,var(--primary),var(--primary-light)); border-radius:4px; transition:width 0.5s; }
+    .modal { position:fixed; inset:0; background:var(--bg); z-index:1000; display:none; flex-direction:column; overflow-y:auto; animation:slideUp 0.35s ease; }
+    .modal.open { display:flex; }
+    @keyframes slideUp { from{transform:translateY(100%)} to{transform:translateY(0)} }
+    .modal-hero { height:260px; position:relative; }
+    .modal-hero img { width:100%; height:100%; object-fit:cover; filter:brightness(0.35); }
+    .modal-hero .back-btn { position:absolute; top:16px; left:16px; width:38px; height:38px; border-radius:50%; background:rgba(255,255,255,0.15); backdrop-filter:blur(10px); border:none; color:#fff; font-size:1.2rem; cursor:pointer; display:flex; align-items:center; justify-content:center; }
+    .modal-body { padding:20px; margin-top:-50px; position:relative; z-index:1; }
+    .modal-body h1 { font-family:'Montserrat',sans-serif; font-size:1.55rem; font-weight:800; margin-bottom:8px; line-height:1.2; }
+    .meta { display:flex; gap:12px; font-size:0.82rem; color:var(--text-secondary); margin-bottom:16px; flex-wrap:wrap; }
+    .meta span { display:flex; align-items:center; gap:4px; }
+    .desc-box { background:var(--bg-card); border-radius:var(--radius); padding:16px; margin-bottom:20px; border-left:3px solid var(--primary); }
+    .desc-box h3 { font-size:0.85rem; color:var(--primary-light); margin-bottom:6px; display:flex; align-items:center; gap:6px; }
+    .desc-box p { font-size:0.9rem; line-height:1.6; color:var(--text-secondary); }
+    .chap-list h3 { font-size:1rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .chap-item { background:var(--bg-card); border-radius:var(--radius-sm); padding:14px; margin-bottom:8px; display:flex; justify-content:space-between; align-items:center; cursor:pointer; border:1px solid var(--border); transition:all var(--transition); }
+    .chap-item:hover { border-color:var(--primary); transform:translateX(4px); }
+    .chap-item.locked { opacity:0.5; }
+    .chap-item.locked:hover { border-color:var(--vip-gold); opacity:1; }
+    .chap-item h4 { font-size:0.88rem; margin-bottom:2px; }
+    .chap-item span { font-size:0.75rem; color:var(--text-muted); }
+    .start-btn { width:100%; padding:15px; border:none; border-radius:var(--radius); background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; font-size:1rem; font-weight:700; cursor:pointer; margin-top:20px; display:flex; align-items:center; justify-content:center; gap:8px; transition:all var(--transition); box-shadow:0 4px 20px rgba(124,58,237,0.3); }
+    .start-btn:hover { transform:translateY(-2px); }
+    #reader { position:fixed; inset:0; background:var(--bg); z-index:1100; display:none; flex-direction:column; }
+    #reader.open { display:flex; }
+    .reader-head { padding:12px 20px; display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); background:var(--bg-card); }
+    .reader-body { flex:1; overflow-y:auto; padding:28px 22px 100px; font-family:'Merriweather',serif; font-size:1.08rem; line-height:1.9; color:var(--text); max-width:62ch; margin:0 auto; width:100%; }
+    .reader-body h2 { font-family:'Montserrat',sans-serif; color:var(--primary-light); margin-bottom:24px; font-size:1.3rem; }
+    .reader-foot { position:fixed; bottom:0; width:100%; max-width:480px; left:50%; transform:translateX(-50%); background:var(--bg-card); padding:12px 20px 28px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border); }
+    .nav-btn { background:var(--bg-elevated); border:1px solid var(--border); color:var(--text); padding:10px 14px; border-radius:var(--radius); cursor:pointer; display:flex; align-items:center; gap:6px; transition:all var(--transition); font-size:0.85rem; }
+    .nav-btn:hover { background:var(--primary); border-color:var(--primary); }
+    .nav-btn:disabled { opacity:0.25; pointer-events:none; }
+    .prog { flex:1; margin:0 14px; height:4px; background:var(--bg-input); border-radius:4px; overflow:hidden; }
+    .prog-fill { height:100%; background:var(--primary); border-radius:4px; transition:width 0.3s; }
+    .lock-box { margin-top:40px; padding:28px 24px; text-align:center; background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(124,58,237,0.06)); border:2px dashed var(--vip-gold); border-radius:var(--radius); }
+    .lock-box i { font-size:2.8rem; color:var(--vip-gold); margin-bottom:10px; display:block; }
+    .lock-box h3 { color:var(--vip-gold); font-family:'Montserrat',sans-serif; margin-bottom:6px; }
+    .lock-box p { color:var(--text-secondary); font-size:0.88rem; margin-bottom:14px; }
+    .unlock-btn { background:var(--vip-gold); color:#000; border:none; padding:12px 28px; border-radius:var(--radius); font-weight:700; font-size:0.95rem; cursor:pointer; transition:transform 0.2s; box-shadow:0 0 20px rgba(245,158,11,0.3); }
+    .unlock-btn:hover { transform:scale(1.04); }
+    .auth-card { background:var(--bg-card); border-radius:var(--radius-xl); padding:24px; border:1px solid var(--border); margin-top:10px; }
+    .auth-tabs { display:flex; gap:4px; margin-bottom:20px; background:var(--bg-elevated); padding:4px; border-radius:var(--radius); }
+    .auth-tab { flex:1; padding:11px; text-align:center; border-radius:var(--radius-sm); font-size:0.88rem; font-weight:600; cursor:pointer; transition:all var(--transition); color:var(--text-secondary); background:transparent; border:none; }
+    .auth-tab.active { background:var(--primary); color:#fff; box-shadow:0 4px 12px rgba(124,58,237,0.3); }
+    .auth-form { display:none; }
+    .auth-form.active { display:block; animation:fadeUp 0.3s ease; }
+    .field { margin-bottom:14px; }
+    .field label { display:block; font-size:0.8rem; font-weight:600; color:var(--text-secondary); margin-bottom:6px; }
+    .field input, .field select, .field textarea { width:100%; padding:13px 16px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-input); color:var(--text); font-family:inherit; font-size:0.92rem; transition:border-color var(--transition); }
+    .field input:focus, .field select:focus, .field textarea:focus { outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(124,58,237,0.15); }
+    .field textarea { min-height:120px; resize:vertical; }
+    .submit-btn { width:100%; padding:14px; border:none; border-radius:var(--radius); background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; font-size:0.95rem; font-weight:700; cursor:pointer; transition:all var(--transition); box-shadow:0 4px 20px rgba(124,58,237,0.25); }
+    .submit-btn:hover { transform:translateY(-1px); }
+    .profile-head { text-align:center; padding:28px 0 10px; }
+    .avatar { width:82px; height:82px; border-radius:50%; background:linear-gradient(135deg,var(--primary),#4A1D96); margin:0 auto 12px; display:flex; align-items:center; justify-content:center; font-size:2rem; color:#fff; font-weight:800; font-family:'Montserrat',sans-serif; box-shadow:0 4px 20px rgba(124,58,237,0.3); }
+    .profile-head h2 { font-family:'Montserrat',sans-serif; font-size:1.2rem; }
+    .status-badge { display:inline-flex; align-items:center; gap:5px; padding:5px 14px; border-radius:20px; font-size:0.78rem; font-weight:600; margin-top:8px; }
+    .status-badge.vip { background:rgba(245,158,11,0.15); color:var(--vip-gold); border:1px solid rgba(245,158,11,0.3); }
+    .status-badge.free { background:var(--bg-elevated); color:var(--text-muted); border:1px solid var(--border); }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:18px 0; }
+    .stat { background:var(--bg-card); padding:16px 10px; border-radius:var(--radius); text-align:center; border:1px solid var(--border); }
+    .stat .num { font-size:1.35rem; font-weight:800; color:var(--primary-light); }
+    .stat .lbl { font-size:0.7rem; color:var(--text-muted); margin-top:4px; }
+    .action-btn { width:100%; padding:13px; border-radius:var(--radius); font-weight:600; cursor:pointer; transition:all var(--transition); display:flex; align-items:center; justify-content:center; gap:8px; font-size:0.88rem; margin-top:10px; }
+    .action-btn.primary { background:linear-gradient(135deg,var(--primary),var(--primary-dark)); color:#fff; border:none; box-shadow:0 4px 15px rgba(124,58,237,0.2); }
+    .action-btn.secondary { background:var(--bg-elevated); color:var(--text-secondary); border:1px solid var(--border); }
+    .action-btn:hover { transform:translateY(-1px); }
+    .vip-hero { text-align:center; padding:20px 0 10px; }
+    .vip-hero .crown { font-size:3.5rem; margin-bottom:8px; display:block; filter:drop-shadow(0 0 20px rgba(245,158,11,0.4)); }
+    .vip-hero h1 { font-family:'Montserrat',sans-serif; font-size:1.7rem; font-weight:800; }
+    .vip-hero h1 span { background:linear-gradient(135deg,var(--vip-gold),var(--vip-gold-light)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+    .vip-hero p { color:var(--text-secondary); font-size:0.88rem; margin-top:6px; }
+    .pay-methods { background:var(--bg-card); border-radius:var(--radius); padding:16px; margin:18px 0; border:1px solid var(--border); }
+    .pay-methods h3 { font-size:0.9rem; margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+    .pay-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); }
+    .pay-row:last-child { border:none; }
+    .pay-icon { width:38px; height:38px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.7rem; flex-shrink:0; }
+    .pay-icon.mtn { background:#FFCC00; color:#000; } .pay-icon.moov { background:#0066CC; color:#fff; } .pay-icon.wave { background:#1DC4FF; color:#fff; }
+    .pay-row .info b { font-size:0.88rem; } .pay-row .info span { font-size:0.8rem; color:var(--text-secondary); font-family:monospace; }
+    .plan-card { background:var(--bg-card); border-radius:var(--radius-xl); padding:24px 20px; margin-bottom:14px; border:1px solid var(--border); position:relative; transition:all var(--transition); overflow:hidden; }
+    .plan-card:hover { border-color:var(--primary); transform:translateY(-2px); }
+    .plan-card.featured { border-color:rgba(245,158,11,0.4); background:linear-gradient(135deg,var(--bg-card),rgba(245,158,11,0.03)); }
+    .plan-card.featured::before { content:'⭐ POPULAIRE'; position:absolute; top:12px; right:-28px; background:var(--vip-gold); color:#000; padding:4px 32px; font-size:0.6rem; font-weight:800; transform:rotate(35deg); }
+    .plan-name { font-family:'Montserrat',sans-serif; font-size:1.05rem; font-weight:700; }
+    .plan-price { font-size:2.2rem; font-weight:800; margin:8px 0 2px; }
+    .plan-price span { font-size:0.9rem; font-weight:400; color:var(--text-muted); }
+    .plan-desc { font-size:0.82rem; color:var(--text-secondary); margin-bottom:14px; }
+    .plan-features { list-style:none; margin-bottom:16px; }
+    .plan-features li { font-size:0.82rem; color:var(--text-secondary); padding:4px 0; display:flex; align-items:center; gap:8px; }
+    .plan-features li i { color:var(--vip-gold); font-size:0.9rem; }
+    .wa-btn { width:100%; padding:13px; border:none; border-radius:var(--radius); background:var(--whatsapp); color:#fff; font-size:0.92rem; font-weight:700; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px; transition:all var(--transition); }
+    .wa-btn:hover { transform:scale(1.02); box-shadow:0 4px 15px rgba(37,211,102,0.3); }
+    .confirm-btn { width:100%; padding:12px; border-radius:var(--radius); margin-top:16px; background:transparent; border:1px dashed var(--text-muted); color:var(--text-muted); font-size:0.85rem; cursor:pointer; transition:all var(--transition); }
+    .confirm-btn:hover { border-color:var(--primary); color:var(--primary); }
+    .admin-card { background:var(--bg-card); border-radius:var(--radius-xl); padding:22px; border:1px solid var(--border); margin-top:10px; }
+    .admin-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; }
+    .admin-head h2 { font-family:'Montserrat',sans-serif; font-size:1.1rem; }
+    .admin-head button { background:transparent; border:none; color:var(--vip-gold); cursor:pointer; font-size:1.4rem; padding:6px; }
+    .stats-banner { background:linear-gradient(135deg,var(--primary),#4A1D96); border-radius:var(--radius); padding:20px; display:flex; align-items:center; justify-content:space-between; margin-bottom:18px; }
+    .stats-banner h3 { font-size:2rem; font-weight:800; margin:0; }
+    .stats-banner p { margin:0; opacity:0.8; font-size:0.85rem; }
+    .stats-banner i { font-size:2.5rem; opacity:0.3; }
+    .user-row { display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg-elevated); border-radius:var(--radius-sm); margin-bottom:8px; border:1px solid var(--border); }
+    .user-row .info b { font-size:0.88rem; } .user-row .info small { color:var(--text-muted); font-size:0.72rem; }
+    .mini-badge { padding:3px 8px; border-radius:10px; font-size:0.68rem; font-weight:700; }
+    .mini-badge.vip { background:var(--vip-gold); color:#000; }
+    .mini-badge.free { background:var(--bg-input); color:var(--text-muted); border:1px solid var(--border); }
+    .mini-activate { margin-left:8px; background:var(--primary); color:#fff; border:none; padding:4px 10px; border-radius:8px; font-size:0.7rem; cursor:pointer; font-weight:600; }
+    .add-chap-btn { width:100%; padding:10px; background:var(--bg-elevated); border:1px dashed var(--border); border-radius:var(--radius-sm); color:var(--text-muted); cursor:pointer; font-size:0.85rem; transition:all var(--transition); margin-top:10px; }
+    .add-chap-btn:hover { border-color:var(--primary); color:var(--primary); }
+    .chap-field { background:var(--bg-elevated); padding:16px; border-radius:var(--radius-sm); margin-bottom:12px; border:1px solid var(--border); }
+    .chap-field-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; }
+    .chap-field-head span { font-weight:600; font-size:0.85rem; color:var(--primary-light); }
+    .chap-field-head button { background:#EF4444; color:#fff; border:none; padding:4px 8px; border-radius:6px; cursor:pointer; font-size:0.72rem; }
+    .divider { border:none; border-top:1px solid var(--border); margin:18px 0; }
+    .empty { text-align:center; padding:40px 20px; color:var(--text-muted); }
+    .empty i { font-size:3rem; margin-bottom:12px; display:block; opacity:0.3; }
+
+    /* ═══ IMAGE PREVIEW ═══ */
+    .img-preview-box {
+      margin-top:10px; padding:16px; background:var(--bg-elevated);
+      border-radius:var(--radius); border:1px solid var(--border);
+      display:none; text-align:center;
+    }
+    .img-preview-box.visible { display:block; animation:fadeUp 0.3s ease; }
+    .img-preview-box img {
+      width:120px; height:160px; object-fit:cover; border-radius:var(--radius-sm);
+      border:2px solid var(--border); box-shadow:var(--shadow);
+    }
+    .img-preview-box p { font-size:0.75rem; color:var(--text-muted); margin-top:8px; }
+    .img-preview-box .img-success { color:var(--vip-gold); font-weight:600; }
+
+    .bottom-nav { position:fixed; bottom:0; width:100%; max-width:480px; left:50%; transform:translateX(-50%); background:var(--glass); backdrop-filter:blur(20px); border-top:1px solid var(--border); display:flex; justify-content:space-around; padding:8px 0 20px; z-index:900; }
+    .nav-item { display:flex; flex-direction:column; align-items:center; gap:3px; color:var(--text-muted); font-size:0.65rem; font-weight:600; cursor:pointer; padding:6px 14px; transition:all var(--transition); }
+    .nav-item i { font-size:1.45rem; transition:transform 0.2s; }
+    .nav-item.active { color:var(--primary-light); }
+    .nav-item.active i { transform:translateY(-2px); }
+    .nav-item.vip-nav { color:var(--vip-gold); }
+    .nav-item.vip-nav.active i { filter:drop-shadow(0 0 6px rgba(245,158,11,0.5)); }
+    @media(min-width:481px) { .app { border-left:1px solid var(--border); border-right:1px solid var(--border); } .bottom-nav { border-radius:20px 20px 0 0; } }
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="logo"><i class="ph-fill ph-book-open-text"></i>Story<span>Cash</span></div>
+    <button class="theme-btn" id="themeBtn" aria-label="Thème"><i class="ph ph-moon"></i></button>
+  </header>
+
+  <main>
+    <section id="home" class="view active">
+      <div class="section-head"><h2>📖 Continuer</h2></div>
+      <div id="continue-list"></div>
+      <div class="section-head"><h2>🔥 Tendances</h2></div>
+      <div class="hscroll" id="trending"></div>
+      <div class="section-head"><h2>✨ Nouveautés</h2></div>
+      <div class="hscroll" id="new-list"></div>
+    </section>
+
+    <section id="categories" class="view">
+      <div class="section-head"><h2>📚 Explorer</h2></div>
+      <div class="chips" id="cat-chips"></div>
+      <div id="cat-results" style="display:flex;flex-direction:column;gap:10px;margin-top:16px;"></div>
+    </section>
+
+    <section id="vip" class="view">
+      <div class="vip-hero">
+        <span class="crown">👑</span>
+        <h1>Devenez <span>VIP</span></h1>
+        <p>Accès illimité à toutes les histoires</p>
+      </div>
+      <div class="pay-methods">
+        <h3><i class="ph ph-wallet"></i> Moyens de paiement</h3>
+        <div class="pay-row"><div class="pay-icon mtn">MTN</div><div class="info"><b>MTN MoMo</b><br><span>01 99 21 23 36</span></div></div>
+        <div class="pay-row"><div class="pay-icon moov">Moov</div><div class="info"><b>Moov Money</b><br><span>01 99 21 23 36</span></div></div>
+        <div class="pay-row"><div class="pay-icon wave">Wave</div><div class="info"><b>Wave Bénin</b><br><span>01 99 21 23 36</span></div></div>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Pass Semaine</div>
+        <div class="plan-price">1 000 <span>FCFA</span></div>
+        <div class="plan-desc">Accès complet pendant 7 jours</div>
+        <ul class="plan-features"><li><i class="ph-fill ph-check-circle"></i> Lecture illimitée</li><li><i class="ph-fill ph-check-circle"></i> Zéro publicité</li><li><i class="ph-fill ph-check-circle"></i> Toutes les catégories</li></ul>
+        <button class="wa-btn" onclick="payViaWA('week')"><i class="ph-fill ph-whatsapp-logo"></i> Commander via WhatsApp</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-name">Pass Mois</div>
+        <div class="plan-price">3 000 <span>FCFA</span></div>
+        <div class="plan-desc">Économisez 1 000 FCFA • 30 jours</div>
+        <ul class="plan-features"><li><i class="ph-fill ph-check-circle"></i> Tout le Pass Semaine</li><li><i class="ph-fill ph-check-circle"></i> Badge VIP exclusif</li><li><i class="ph-fill ph-check-circle"></i> Chapitres en avant-première</li><li><i class="ph-fill ph-check-circle"></i> Support prioritaire</li></ul>
+        <button class="wa-btn" onclick="payViaWA('month')"><i class="ph-fill ph-whatsapp-logo"></i> Commander via WhatsApp</button>
+      </div>
+      <button class="confirm-btn" onclick="confirmPay()"><i class="ph ph-check-circle"></i> J'ai effectué le paiement</button>
+    </section>
+
+    <section id="profile" class="view">
+      <div id="auth-box" class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" id="tab-login" onclick="switchAuth('login')">Connexion</button>
+          <button class="auth-tab" id="tab-register" onclick="switchAuth('register')">Inscription</button>
+        </div>
+        <form id="login-form" class="auth-form active" onsubmit="doLogin(event)">
+          <div class="field"><label>📧 Email</label><input type="email" id="login-email" placeholder="votre@email.com" required></div>
+          <div class="field"><label>🔒 Mot de passe</label><input type="password" id="login-pass" placeholder="••••••••" required></div>
+          <button type="submit" class="submit-btn">Se connecter</button>
+        </form>
+        <form id="register-form" class="auth-form" onsubmit="doRegister(event)">
+          <div class="field"><label>👤 Nom d'utilisateur</label><input type="text" id="reg-user" placeholder="Votre pseudo" required></div>
+          <div class="field"><label>📧 Email</label><input type="email" id="reg-email" placeholder="votre@email.com" required></div>
+          <div class="field"><label>🔒 Mot de passe</label><input type="password" id="reg-pass" placeholder="••••••••" required></div>
+          <button type="submit" class="submit-btn">Créer un compte</button>
+        </form>
+      </div>
+      <div id="dash-box" style="display:none;">
+        <div class="profile-head">
+          <div class="avatar" id="av">U</div>
+          <h2 id="uname">Utilisateur</h2>
+          <div id="vstatus" class="status-badge free"><i class="ph ph-lock-key"></i> Gratuit</div>
+          <div id="uid-display" style="font-size:0.68rem;color:var(--text-muted);margin-top:6px;font-family:monospace;"></div>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num" id="s-stories">0</div><div class="lbl">Histoires</div></div>
+          <div class="stat"><div class="num" id="s-chapters">0</div><div class="lbl">Chapitres</div></div>
+          <div class="stat"><div class="num" id="s-time">0h</div><div class="lbl">Lecture</div></div>
+        </div>
+        <div class="section-head"><h2>Historique</h2></div>
+        <div id="history"></div>
+        <button class="action-btn secondary" onclick="doLogout()" style="margin-top:14px;"><i class="ph ph-sign-out"></i> Déconnexion</button>
+        <div class="admin-card" style="margin-top:14px;">
+          <h3 style="color:var(--primary-light);margin-bottom:12px;font-size:0.95rem;">⚙️ Mode Créateur</h3>
+          <button class="action-btn primary" onclick="openAdmin()"><i class="ph ph-sliders"></i> Panneau Admin</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="admin" class="view">
+      <div class="admin-card">
+        <div class="admin-head">
+          <h2>📝 Gestion Admin</h2>
+          <button onclick="toggleStats()" title="Statistiques"><i class="ph ph-chart-bar"></i></button>
+        </div>
+        <div id="admin-stats" style="display:none;">
+          <div class="stats-banner"><div><h3 id="vip-nb">0</h3><p>Membres VIP</p></div><i class="ph-fill ph-crown"></i></div>
+          <h4 style="font-size:0.85rem;color:var(--text-muted);margin-bottom:10px;">Utilisateurs</h4>
+          <div id="user-list" style="max-height:250px;overflow-y:auto;"></div>
+        </div>
+        <hr class="divider">
+        <h3 style="color:var(--primary-light);margin-bottom:14px;font-size:0.95rem;">🎨 Ajouter une histoire</h3>
+        <div class="field"><label>Titre</label><input type="text" id="a-title" placeholder="Titre de l'histoire"></div>
+        <div class="field"><label>Auteur</label><input type="text" id="a-author" placeholder="Nom de l'auteur"></div>
+        <div class="field"><label>Catégorie</label><select id="a-cat"><option value="Romance">💕 Romance</option><option value="Drame">💔 Drame</option><option value="Fantasy">🐉 Fantasy</option><option value="Thriller">🔪 Thriller</option><option value="Mystère">🔍 Mystère</option><option value="Horreur">👻 Horreur</option><option value="Sci-Fi">🚀 Sci-Fi</option><option value="Suspense">😱 Suspense</option></select></div>
+        
+        <!-- ═══ CHAMP URL IMAGE AVEC APERÇU ═══ -->
+        <div class="field">
+          <label>🖼️ URL de l'image de couverture</label>
+          <input type="url" id="a-cover" placeholder="https://images.unsplash.com/..." oninput="previewImage()">
+          <div class="img-preview-box" id="img-preview">
+            <img id="preview-img" src="" alt="Aperçu">
+            <p class="img-success">✅ Image chargée avec succès</p>
+          </div>
+          <p style="font-size:0.72rem;color:var(--text-muted);margin-top:6px;">💡 Laissez vide pour générer une image automatique</p>
+        </div>
+
+        <div id="chap-wrap">
+          <h4 style="font-size:0.85rem;color:var(--text-muted);margin-bottom:8px;">Chapitres</h4>
+          <div id="chap-fields"></div>
+          <button class="add-chap-btn" onclick="addChapField()">+ Ajouter un chapitre</button>
+        </div>
+        <button class="submit-btn" onclick="publishStory()" id="pub-btn" style="margin-top:18px;">🚀 Publier l'histoire</button>
+        <button class="action-btn secondary" onclick="go('profile')" style="margin-top:10px;">⬅️ Retour au profil</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" class="modal">
+    <div class="modal-hero"><img id="m-img" src="" alt=""><button class="back-btn" onclick="closeModal()"><i class="ph ph-x"></i></button></div>
+    <div class="modal-body">
+      <h1 id="m-title"></h1>
+      <div class="meta"><span><i class="ph ph-user"></i><b id="m-author"></b></span><span><i class="ph ph-book"></i><b id="m-chaps"></b> chapitres</span><span id="m-vip-badge" style="display:none;color:var(--vip-gold);"><i class="ph-fill ph-crown"></i>VIP</span></div>
+      <div class="desc-box"><h3><i class="ph ph-info"></i> Synopsis</h3><p id="m-desc"></p></div>
+      <div class="chap-list"><h3><i class="ph ph-list-numbers"></i> Chapitres</h3><div id="m-chaps-list"></div></div>
+      <button class="start-btn" onclick="startReading()"><i class="ph-fill ph-play-circle"></i> Commencer la lecture</button>
+    </div>
+  </div>
+
+  <div id="reader">
+    <div class="reader-head">
+      <button class="nav-btn" onclick="closeReader()"><i class="ph ph-caret-left"></i></button>
+      <span id="r-title" style="font-weight:600;font-size:0.9rem;"></span>
+      <button class="nav-btn"><i class="ph ph-list"></i></button>
+    </div>
+    <div class="reader-body" id="r-body"></div>
+    <div class="reader-foot">
+      <button class="nav-btn" id="r-prev" onclick="goChap(-1)"><i class="ph ph-caret-left"></i> Préc.</button>
+      <div class="prog"><div class="prog-fill" id="r-prog"></div></div>
+      <button class="nav-btn" id="r-next" onclick="goChap(1)">Suiv. <i class="ph ph-caret-right"></i></button>
+    </div>
+  </div>
+
+  <nav class="bottom-nav">
+    <div class="nav-item active" data-v="home"><i class="ph ph-house"></i><span>Accueil</span></div>
+    <div class="nav-item" data-v="categories"><i class="ph ph-compass"></i><span>Catégories</span></div>
+    <div class="nav-item vip-nav" data-v="vip"><i class="ph ph-crown"></i><span>VIP</span></div>
+    <div class="nav-item" data-v="profile"><i class="ph ph-user"></i><span>Profil</span></div>
+  </nav>
+</div>
+
+<script>
+const K={U:'sc_users',CU:'sc_cur',S:'sc_stories',T:'sc_theme'};
+const PHONE='2290199212336';
+let stories=[],curStory=null,curChap=0,chapN=0;
+
+const DEF=[{
+  id:1,title:"Le secret dans mon téléphone",author:"Auteur Anonyme",
+  cover:"https://images.unsplash.com/photo-1512418490979-92798cec1380?w=400&h=600&fit=crop",
+  cat:"Suspense",vip:true,
+  desc:"Un message d'un numéro inconnu. Des photos que je n'ai pas prises. Une présence invisible.",
+  chapters:[
+    {t:"J'ai trouvé un message étrange…",c:"Tout avait commencé dans un calme presque inquiétant.\n\nCe genre de silence qui remplit une pièce sans qu'on s'en rende compte. J'étais allongée sur mon lit, les lumières éteintes, éclairée uniquement par la lueur froide de mon téléphone.\n\nPuis… une notification.\n\nUn message.\n\nUn numéro inconnu.\n\n\"Tu ne devrais pas fouiller dedans.\"\n\nMon cœur a raté un battement.\n\nJe suis restée figée, le regard bloqué sur l'écran.\nFouiller… dedans ?\n\nUn frisson a parcouru mon dos.\n\nMes doigts tremblaient légèrement quand j'ai répondu :\n\n\"Qui est-ce ?\"\n\nAucune réponse.\n\nMais une sensation persistante s'est installée en moi…\nComme si ce message n'était que le début.",l:true},
+    {t:"Ce numéro qui n'existait pas…",c:"Le lendemain, j'ai essayé de me convaincre que tout ça n'était rien.\n\nJuste un mauvais prank. Une coïncidence.\n\nMais dès que j'ai rallumé mon téléphone, mon estomac s'est noué.\n\nTrois nouveaux messages.\n\nToujours du même numéro.\n\n\"Tu continues…\"\n\"Tu ne comprends pas.\"\n\"Arrête.\"\n\nMon souffle est devenu irrégulier.\n\nJ'ai immédiatement appuyé sur le numéro pour appeler.\n\nSilence.\n\nPuis une voix automatique :\n\"Ce numéro n'est pas attribué.\"",l:true},
+    {t:"Les traces invisibles…",c:"Cette nuit-là, je n'ai presque pas dormi.\n\nChaque bruit me faisait sursauter. Chaque vibration de mon téléphone me donnait l'impression que quelque chose de pire allait arriver.\n\nVers 2 heures du matin, mon téléphone s'est allumé tout seul.\n\nSans notification.\n\nSans message.\n\nJuste… l'écran qui s'illumine dans le noir.",l:true},
+    {t:"Ce que j'ai vu dans la galerie…",c:"L'application m'a redirigée vers ma galerie.\n\nMais ce n'était plus vraiment ma galerie.\n\nIl y avait des photos… que je n'avais jamais prises.\n\nDes photos de moi.\n\nDormant.\n\nAssise.\n\nPensant être seule.\n\nPrises sous différents angles.",l:true},
+    {t:"La présence…",c:"Je n'ai pas osé bouger pendant de longues minutes.\n\nLe silence était devenu insupportable.\n\nPuis… un bruit.\n\nDerrière moi.\n\nTrès léger.\n\nPresque imperceptible.\n\nMais assez pour me faire comprendre que je n'étais pas seule.",l:true},
+    {t:"Les souvenirs perdus…",c:"Les jours suivants sont devenus flous.\n\nDes trous dans ma mémoire.\n\nDes moments que je ne pouvais pas expliquer.\n\nJe me réveillais parfois dans des endroits différents.\n\nMon téléphone contenait des messages… que je n'avais jamais écrits.",l:true},
+    {t:"La vérité que j'ai refusée…",c:"J'ai essayé de nier.\n\nDe rejeter cette idée.\n\nMais tout pointait vers la même conclusion.\n\nCe numéro inconnu…\n\nCe n'était pas quelqu'un d'autre.\n\nC'était moi.\n\nOu plutôt…\n\nUne partie de moi que j'avais enfermée.",l:true},
+    {t:"Le dernier message…",c:"Cette nuit-là, j'ai pris une décision.\n\nJe devais savoir jusqu'où ça allait.\n\nJ'ai laissé mon téléphone allumé.\n\nJe me suis couchée.\n\nEt j'ai attendu.\n\nÀ 03h03…\n\nUn message est apparu.\n\nMais cette fois…\n\nCe n'était pas un numéro inconnu.\n\nC'était mon propre contact.\n\n\"Maintenant, c'est à mon tour.\"",l:true}
+  ]
+}];
+
+const getUsers=()=>JSON.parse(localStorage.getItem(K.U)||'[]');
+const saveUsers=u=>localStorage.setItem(K.U,JSON.stringify(u));
+const me=()=>{const id=localStorage.getItem(K.CU);if(!id)return null;return getUsers().find(u=>u.id===id)||null};
+const setMe=id=>localStorage.setItem(K.CU,id);
+
+function register(un,em,pw){const us=getUsers();if(us.find(u=>u.email===em))return{ok:false,msg:'Email déjà utilisé'};const u={id:Date.now().toString(),username:un,email:em,password:pw,vip:{status:false,expiry:null,plan:null},history:[],joined:new Date().toISOString()};us.push(u);saveUsers(us);setMe(u.id);return{ok:true}}
+function login(em,pw){const u=getUsers().find(u=>u.email===em&&u.password===pw);if(u){setMe(u.id);return{ok:true}}return{ok:false,msg:'Email ou mot de passe incorrect'}}
+function logout(){localStorage.removeItem(K.CU);renderProfile();renderAll();go('home')}
+
+function isVIP(){const u=me();if(!u||!u.vip?.status)return false;if(u.vip.expiry&&new Date(u.vip.expiry)<new Date()){u.vip={status:false,expiry:null,plan:null};const us=getUsers();const i=us.findIndex(x=>x.id===u.id);if(i!==-1){us[i]=u;saveUsers(us);}return false}return true}
+function setVIP(days,plan){const u=me();if(!u)return;const exp=new Date();exp.setDate(exp.getDate()+days);u.vip={status:true,expiry:exp.toISOString(),plan};const us=getUsers();const i=us.findIndex(x=>x.id===u.id);if(i!==-1){us[i]=u;saveUsers(us);}renderProfile();if(curStory)renderChap()}
+function isUserVIP(u){return u.vip?.status&&(!u.vip.expiry||new Date(u.vip.expiry)>=new Date())}
+
+function payViaWA(plan){const u=me();if(!u){alert('Connectez-vous d\'abord.');go('profile');return}const p=plan==='week'?'1000 FCFA':'3000 FCFA';const t=plan==='week'?'Pass Semaine':'Pass Mois';const msg=`Bonjour StoryCash ! 👋\n\nJe souhaite acheter le *${t}* à *${p}*.\n\n👤 Nom: ${u.username}\n🆔 ID: ${u.id}\n📧 ${u.email}\n\nJe vais effectuer le transfert maintenant.`;window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(msg)}`,'_blank');setTimeout(()=>alert('Une fois le transfert effectué, envoyez la capture sur WhatsApp.'),2000)}
+function confirmPay(){const u=me();if(!u)return alert('Connectez-vous.');if(confirm('Avez-vous reçu la confirmation de l\'administrateur ?')){setVIP(30,'Pass Mois (Validé)')}}
+
+function saveProg(sid,ci){const u=me();if(!u)return;const s=stories.find(x=>x.id===sid);if(!s)return;const p=((ci+1)/s.chapters.length)*100;const ex=u.history.find(h=>h.storyId===sid);if(ex){ex.progress=p;ex.lastRead=Date.now()}else{u.history.push({storyId:sid,progress:p,lastRead:Date.now()})}const us=getUsers();const i=us.findIndex(x=>x.id===u.id);if(i!==-1){us[i]=u;saveUsers(us)}}
+function stats(){const u=me();if(!u)return{s:0,c:0,t:'0h'};let tc=0;u.history.forEach(h=>{const s=stories.find(x=>x.id===h.storyId);if(s)tc+=Math.round((h.progress/100)*s.chapters.length)});const m=tc*5,h=Math.floor(m/60),r=m%60;return{s:u.history.length,c:tc,t:h>0?`${h}h${r?r+'m':''}`:`${m}m`}}
+
+function toggleStats(){const el=document.getElementById('admin-stats');el.style.display=el.style.display==='none'?'block':'none';if(el.style.display==='block')renderUsers()}
+function renderUsers(){const us=getUsers();document.getElementById('vip-nb').textContent=us.filter(isUserVIP).length;document.getElementById('user-list').innerHTML=us.map(u=>`<div class="user-row"><div class="info"><b>${u.username}</b><br><small>ID:${u.id} • ${u.email}</small></div><div style="text-align:right"><span class="mini-badge ${isUserVIP(u)?'vip':'free'}">${isUserVIP(u)?'👑 VIP':'Gratuit'}</span>${!isUserVIP(u)?`<button class="mini-activate" onclick="adminSetVIP('${u.id}')">Activer</button>`:''}</div></div>`).join('')}
+function adminSetVIP(uid){const days=prompt("Nombre de jours ?",30);if(!days)return;const us=getUsers();const u=us.find(x=>x.id===uid);if(u){const exp=new Date();exp.setDate(exp.getDate()+parseInt(days));u.vip={status:true,expiry:exp.toISOString(),plan:'Admin'};saveUsers(us);renderUsers();alert(`✅ VIP activé pour ${u.username}`)}}
+
+function renderProfile(){const u=me();document.getElementById('auth-box').style.display=u?'none':'block';document.getElementById('dash-box').style.display=u?'block':'none';if(!u)return;document.getElementById('av').textContent=u.username[0].toUpperCase();document.getElementById('uname').textContent=u.username;document.getElementById('uid-display').textContent='ID: '+u.id;const v=isVIP();const sb=document.getElementById('vstatus');if(v){const d=new Date(u.vip.expiry).toLocaleDateString('fr-FR');sb.className='status-badge vip';sb.innerHTML=`<i class="ph-fill ph-crown"></i> VIP (jusqu'au ${d})`}else{sb.className='status-badge free';sb.innerHTML='<i class="ph ph-lock-key"></i> Gratuit'}const st=stats();document.getElementById('s-stories').textContent=st.s;document.getElementById('s-chapters').textContent=st.c;document.getElementById('s-time').textContent=st.t;const hc=document.getElementById('history');if(!u.history.length){hc.innerHTML='<div class="empty"><p>Aucune lecture.</p></div>';return}hc.innerHTML=[...u.history].sort((a,b)=>b.lastRead-a.lastRead).map(h=>{const s=stories.find(x=>x.id===h.storyId);if(!s)return'';return`<div class="wide-card" onclick="openModal(${s.id})"><img src="${s.cover}" alt=""><div class="wide-info"><h3>${s.title}</h3><p>${Math.round(h.progress)}% lu</p><div class="bar"><div class="bar-fill" style="width:${h.progress}%"></div></div></div></div>`}).join('')}
+
+function renderContinue(){const u=me();const el=document.getElementById('continue-list');if(!u||!u.history.length){el.innerHTML='<div class="empty" style="padding:20px"><p>Commencez une histoire !</p></div>';return}el.innerHTML=[...u.history].sort((a,b)=>b.lastRead-a.lastRead).slice(0,5).map(h=>{const s=stories.find(x=>x.id===h.storyId);if(!s)return'';return`<div class="wide-card" onclick="openModal(${s.id})"><img src="${s.cover}" alt=""><div class="wide-info"><h3>${s.title}</h3><p>${Math.round(h.progress)}% lu</p><div class="bar"><div class="bar-fill" style="width:${h.progress}%"></div></div></div></div>`}).join('')}
+
+function renderAll(){renderContinue();document.getElementById('trending').innerHTML=stories.slice(0,4).map(cCard).join('')||'<div class="empty"><p>Aucune histoire.</p></div>';document.getElementById('new-list').innerHTML=[...stories].reverse().slice(0,4).map(cCard).join('');renderCats()}
+function cCard(s){return`<div class="card ${s.vip?'vip':''}" onclick="openModal(${s.id})"><div class="card-img"><img src="${s.cover}" loading="lazy">${s.vip?'<div class="badge">VIP</div>':''}</div><div class="card-body"><div class="card-title">${s.title}</div><div class="card-sub"><span>${s.cat}</span><span>${s.chapters.length} chap.</span></div></div></div>`}
+
+function renderCats(){const cats=['Tout',...new Set(stories.map(s=>s.cat))];const final=cats.length>1?cats:['Tout','Suspense','Romance'];document.getElementById('cat-chips').innerHTML=final.map((c,i)=>`<div class="chip ${i===0?'active':''}" onclick="filterCat('${c}',this)">${c}</div>`).join('');filterCat('Tout',document.querySelector('.chip'))}
+function filterCat(cat,el){document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));el.classList.add('active');const list=cat==='Tout'?stories:stories.filter(s=>s.cat===cat);const r=document.getElementById('cat-results');if(!list.length){r.innerHTML='<div class="empty"><p>Aucune histoire.</p></div>';return}r.innerHTML=list.map(s=>`<div class="wide-card" onclick="openModal(${s.id})"><img src="${s.cover}" alt=""><div><b>${s.title}</b>${s.vip?' 👑':''}<br><small style="color:var(--text-muted)">${s.author}</small></div></div>`).join('')}
+
+/* ═══════ AUTH ═══════ */
+function switchAuth(type){document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.auth-form').forEach(f=>f.classList.remove('active'));if(type==='login'){document.getElementById('tab-login').classList.add('active');document.getElementById('login-form').classList.add('active')}else{document.getElementById('tab-register').classList.add('active');document.getElementById('register-form').classList.add('active')}}
+
+/* ═══════ IMAGE PREVIEW ═══════ */
+function previewImage(){
+  const url=document.getElementById('a-cover').value.trim();
+  const box=document.getElementById('img-preview');
+  const img=document.getElementById('preview-img');
+  if(url){
+    img.src=url;
+    img.onload=()=>{box.classList.add('visible')};
+    img.onerror=()=>{box.classList.remove('visible')};
+  }else{box.classList.remove('visible')}
+}
+
+/* ═══════ NAVIGATION ═══════ */
+function go(v){document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));document.getElementById(v).classList.add('active');window.scrollTo(0,0)}
+function setupNav(){document.querySelectorAll('.nav-item').forEach(el=>{el.addEventListener('click',()=>{document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));el.classList.add('active');go(el.dataset.v);if(el.dataset.v==='profile')renderProfile()})})}
+function doLogin(e){e.preventDefault();const r=login(document.getElementById('login-email').value,document.getElementById('login-pass').value);if(r.ok){alert('Bienvenue !');renderProfile();renderAll()}else alert(r.msg)}
+function doRegister(e){e.preventDefault();const r=register(document.getElementById('reg-user').value,document.getElementById('reg-email').value,document.getElementById('reg-pass').value);if(r.ok){alert('Compte créé !');renderProfile();renderAll()}else alert(r.msg)}
+function doLogout(){if(confirm('Se déconnecter ?'))logout()}
+
+/* ═══════ MODAL & READER ═══════ */
+function openModal(id){curStory=stories.find(s=>s.id===id);if(!curStory)return;document.getElementById('m-img').src=curStory.cover;document.getElementById('m-title').textContent=curStory.title;document.getElementById('m-author').textContent=curStory.author;document.getElementById('m-chaps').textContent=curStory.chapters.length;document.getElementById('m-desc').textContent=curStory.desc||'';document.getElementById('m-vip-badge').style.display=curStory.vip?'inline-flex':'none';const vip=isVIP();document.getElementById('m-chaps-list').innerHTML=curStory.chapters.map((ch,i)=>{const locked=curStory.vip&&!vip;return`<div class="chap-item ${locked?'locked':''}" onclick="${locked?'alert(\"Contenu VIP – Abonnez-vous !\");go(\"vip\");closeModal();':`readChap(${i})`}"><div><h4>${ch.t}</h4><span>${locked?'🔒 VIP':'Lecture'}</span></div>${locked?'<i class="ph-fill ph-lock-key" style="color:var(--vip-gold)"></i>':'<i class="ph ph-play-circle"></i>'}</div>`}).join('');document.getElementById('modal').classList.add('open');document.body.style.overflow='hidden'}
+function closeModal(){document.getElementById('modal').classList.remove('open');document.body.style.overflow=''}
+function startReading(){readChap(0)}
+function readChap(i){curChap=i;closeModal();document.getElementById('reader').classList.add('open');document.getElementById('r-title').textContent=curStory.title;renderChap()}
+function closeReader(){document.getElementById('reader').classList.remove('open');saveProg(curStory.id,curChap);renderContinue()}
+function renderChap(){const ch=curStory.chapters[curChap];const vip=isVIP();const locked=curStory.vip&&!vip;let html=`<h2>${ch.t}</h2><p>${ch.c.replace(/\n/g,'</p><p>')}</p>`;if(locked){html+=`<div class="lock-box"><i class="ph-fill ph-lock-key"></i><h3>Histoire VIP</h3><p>Abonnez-vous pour lire la suite.</p><button class="unlock-btn" onclick="go('vip');closeReader()">Devenir VIP</button></div>`;document.getElementById('r-next').disabled=true}else{document.getElementById('r-next').disabled=false}document.getElementById('r-body').innerHTML=html;document.getElementById('r-prog').style.width=`${((curChap+1)/curStory.chapters.length)*100}%`;document.getElementById('r-prev').disabled=curChap===0}
+function goChap(d){const n=curChap+d;if(n>=0&&n<curStory.chapters.length){curChap=n;renderChap()}}
+
+/* ═══════ ADMIN ═══════ */
+function openAdmin(){const p=prompt('Mot de passe Admin :');if(p==='admin123'){go('admin');if(!document.getElementById('chap-fields').children.length)addChapField()}else alert('Incorrect !')}
+function addChapField(){chapN++;const wrap=document.getElementById('chap-fields');const div=document.createElement('div');div.className='chap-field';div.innerHTML=`<div class="chap-field-head"><span>Chapitre ${chapN}</span><button onclick="this.parentElement.parentElement.remove()">✕</button></div><div class="field"><input type="text" class="c-title" placeholder="Titre du chapitre ${chapN}"></div><div class="field"><textarea class="c-content" placeholder="Contenu..." rows="4"></textarea></div>`;wrap.appendChild(div)}
+
+function publishStory(){
+  const title=document.getElementById('a-title').value.trim();
+  const author=document.getElementById('a-author').value.trim();
+  const cat=document.getElementById('a-cat').value;
+  const customCover=document.getElementById('a-cover').value.trim();
+  
+  if(!title||!author)return alert('Remplissez titre et auteur.');
+  const fields=document.querySelectorAll('.chap-field');
+  if(!fields.length)return alert('Ajoutez au moins un chapitre.');
+  
+  const chapters=[];
+  fields.forEach(f=>{const t=f.querySelector('.c-title').value.trim();const c=f.querySelector('.c-content').value.trim();if(t&&c)chapters.push({t,c,l:true})});
+  if(!chapters.length)return alert('Ajoutez du contenu.');
+  
+  const btn=document.getElementById('pub-btn');const orig=btn.innerHTML;btn.innerHTML='⏳...';btn.disabled=true;
+  
+  try{
+    // Utilise l'URL personnalisée ou génère automatiquement
+    const coverUrl = customCover || `https://source.unsplash.com/random/400x600/?book,${cat.toLowerCase()}`;
+    
+    stories.push({
+      id:Date.now(),
+      title:title,
+      author:author,
+      cover:coverUrl,
+      cat:cat,
+      vip:true,
+      desc:`"${title}" – ${cat}.`,
+      chapters:chapters,
+      createdAt:new Date().toISOString()
+    });
+    
+    localStorage.setItem(K.S,JSON.stringify(stories));
+    alert('✅ Histoire publiée avec succès !');
+    
+    // Reset
+    document.getElementById('a-title').value='';
+    document.getElementById('a-author').value='';
+    document.getElementById('a-cover').value='';
+    document.getElementById('img-preview').classList.remove('visible');
+    document.getElementById('chap-fields').innerHTML='';
+    chapN=0;
+    
+    renderAll();go('home');
+  }catch(e){alert('Erreur: '+e.message)}
+  finally{btn.innerHTML=orig;btn.disabled=false}
+}
+
+/* ═══════ THEME ═══════ */
+function setupTheme(){const s=localStorage.getItem(K.T)||'dark';document.documentElement.setAttribute('data-theme',s);document.getElementById('themeBtn').onclick=()=>{const cur=document.documentElement.getAttribute('data-theme');const next=cur==='dark'?'light':'dark';document.documentElement.setAttribute('data-theme',next);localStorage.setItem(K.T,next);document.getElementById('themeBtn').innerHTML=next==='dark'?'<i class="ph ph-moon"></i>':'<i class="ph ph-sun"></i>'};document.getElementById('themeBtn').innerHTML=s==='dark'?'<i class="ph ph-moon"></i>':'<i class="ph ph-sun"></i>'}
+
+document.addEventListener('DOMContentLoaded',()=>{try{const s=localStorage.getItem(K.S);stories=s?JSON.parse(s):DEF}catch(e){stories=DEF}renderAll();setupNav();renderProfile();setupTheme()});
+</script>
+</body>
+</html>
